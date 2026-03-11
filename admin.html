@@ -1,0 +1,590 @@
+<!DOCTYPE html>
+<html lang="uk" class="dark">
+<head>
+    <meta charset="UTF-8"/>
+    <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=yes"/>
+    <meta name="theme-color" content="#0f0a1a">
+    <title>CannaBanka — Адмін-панель</title>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@700&family=Open+Sans:wght@400;600&display=swap" rel="stylesheet"/>
+    <style>
+        :root {
+            --primary-purple: #7c3aed;
+            --primary-purple-hover: #6d28d9;
+            --secondary-purple: #a855f7;
+            --secondary-purple-hover: #9333ea;
+            --bg-dark: #0f0a1a;
+            --card-dark: #1a1428;
+            --text-dark: #e8e8f0;
+            --border-dark: #3d2a5c;
+            --success-green: #4ade80;
+            --danger-red: #ff4d4d;
+        }
+
+        * { box-sizing: border-box; }
+
+        html, body {
+            margin: 0; padding: 0; min-height: 100vh;
+            font-family: 'Open Sans', Arial, sans-serif;
+            background-color: var(--bg-dark); color: var(--text-dark);
+            display: flex; flex-direction: column;
+        }
+
+        header {
+            display: flex; align-items: center; padding: 12px 20px;
+            background-color: var(--card-dark); border-bottom: 1px solid var(--border-dark);
+        }
+
+        .logo {
+            height: 44px; width: 44px; border-radius: 50%; object-fit: cover;
+            background: var(--primary-purple);
+        }
+        .site-name {
+            flex: 1; text-align: center; font-family: 'Montserrat'; font-size: 20px; font-weight: 700;
+        }
+
+        main {
+            flex: 1 0 auto; max-width: 1000px; width: 95%; margin: 20px auto; padding: 15px;
+        }
+
+        h1, h2 { font-family: 'Montserrat'; text-align: center; }
+        h1 { font-size: 24px; margin-bottom: 10px; }
+        h2 { font-size: 20px; margin: 25px 0 15px; }
+
+        .login-form {
+            max-width: 300px; margin: 40px auto; background: var(--card-dark);
+            padding: 30px; border-radius: 24px; border: 1px solid var(--border-dark);
+        }
+        .login-form input {
+            width: 100%; padding: 14px; margin-bottom: 15px;
+            background: #2f2840; border: 1px solid var(--border-dark); color: #fff;
+            border-radius: 40px; font-size: 16px;
+        }
+        .login-form button {
+            width: 100%; padding: 14px; background: var(--primary-purple);
+            border: none; color: #fff; border-radius: 40px; font-weight: 600; cursor: pointer;
+        }
+
+        .admin-panel { display: none; }
+        .admin-panel.visible { display: block; }
+
+        .admin-form {
+            background: #221e30; padding: 20px; border-radius: 20px; margin-bottom: 30px;
+            display: grid; grid-template-columns: 1fr; gap: 12px;
+        }
+        .admin-form input, .admin-form textarea {
+            background: #2f2840; border: 1px solid var(--border-dark); color: #fff;
+            padding: 14px 16px; border-radius: 40px; font-size: 15px;
+        }
+        .admin-form textarea { resize: vertical; min-height: 80px; }
+        .admin-form .checkbox-group {
+            display: flex; align-items: center; gap: 10px; padding: 10px 0;
+        }
+        .admin-form .checkbox-group label {
+            font-size: 15px; color: var(--text-dark);
+        }
+        .admin-form input[type="checkbox"] {
+            width: 20px; height: 20px; accent-color: var(--primary-purple);
+        }
+        .admin-form .button-group {
+            display: flex; gap: 10px;
+        }
+        .admin-form button, .admin-form .cancel-btn {
+            flex: 1; padding: 14px; border-radius: 40px; font-weight: 600; cursor: pointer;
+            border: none; font-size: 16px; text-align: center;
+        }
+        .admin-form button { background: var(--primary-purple); color: #fff; }
+        .admin-form .cancel-btn {
+            background: rgba(255,70,70,0.2); border: 1px solid #ff4d4d; color: #ff9999;
+        }
+        .cancel-btn:hover { background: #ff4d4d; color: #fff; }
+
+        .products-grid {
+            display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 20px;
+            transition: opacity 0.15s ease;
+        }
+        .categories-grid {
+            display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 10px;
+        }
+        .category-card {
+            background: #1e1b2e; border: 1px solid var(--border-dark); border-radius: 16px; padding: 15px;
+            display: flex; justify-content: space-between; align-items: center;
+        }
+        .category-card .name { font-family: 'Montserrat'; font-size: 16px; }
+        .category-card .delete-cat-btn {
+            background: rgba(255,70,70,0.2); border: 1px solid #ff4d4d; color: #ff9999;
+            padding: 5px 10px; border-radius: 20px; cursor: pointer; font-size: 12px;
+        }
+        .category-card .delete-cat-btn:hover { background: #ff4d4d; color: #fff; }
+        .product-card {
+            background: #1e1b2e; border: 1px solid var(--border-dark); border-radius: 16px; padding: 15px;
+            transition: transform 0.2s ease, border-color 0.2s ease;
+        }
+        .product-card:hover { transform: translateY(-5px); border-color: var(--secondary-purple); }
+        .product-card .image-placeholder {
+            width: 100%; height: 140px; border-radius: 12px; margin-bottom: 10px;
+            background: #2a2340; display: flex; align-items: center; justify-content: center;
+            color: var(--secondary-purple); font-size: 14px; text-align: center; padding: 10px;
+        }
+        .product-card img {
+            width: 100%; height: 140px; object-fit: cover; border-radius: 12px; margin-bottom: 10px;
+            display: block;
+        }
+        .product-card h3 { font-family: 'Montserrat'; margin: 10px 0 5px; font-size: 18px; }
+        .product-card .category { color: var(--secondary-purple); font-size: 13px; }
+        .product-card .price { font-weight: 700; color: var(--secondary-purple); font-size: 18px; margin: 8px 0; }
+        .product-card .desc { color: #bbb; font-size: 13px; margin-bottom: 12px; }
+        .product-card .stock-status {
+            font-size: 13px; margin-bottom: 8px; display: flex; align-items: center; gap: 5px;
+        }
+        .stock-status .in-stock { color: var(--success-green); }
+        .stock-status .out-of-stock { color: var(--danger-red); }
+        .product-card .card-actions {
+            display: flex; gap: 8px; margin-top: 10px;
+        }
+        .product-card .edit-btn, .product-card .delete-btn {
+            flex: 1; padding: 8px; border-radius: 30px; cursor: pointer; border: none;
+            font-size: 13px; transition: 0.2s;
+        }
+        .edit-btn { background: var(--primary-purple); color: #fff; }
+        .delete-btn { background: rgba(255,70,70,0.2); border: 1px solid #ff4d4d; color: #ff9999; }
+        .delete-btn:hover { background: #ff4d4d; color: #fff; }
+
+        .logout-btn {
+            display: block; width: 200px; margin: 30px auto; padding: 14px;
+            background: rgba(255,70,70,0.2); border: 1px solid #ff4d4d; color: #ff9999;
+            border-radius: 40px; cursor: pointer; font-weight: 600; text-align: center;
+        }
+        .logout-btn:hover { background: #ff4d4d; color: #fff; }
+
+        .back-link {
+            text-align: center; margin: 20px 0;
+        }
+        .back-link a { color: var(--secondary-purple); text-decoration: none; }
+
+        @media (max-width: 480px) {
+            .products-grid { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+<body>
+
+<header>
+    <img src="logo.jpg" alt="Logo" class="logo" onerror="this.src='data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%2250%22%20height%3D%2250%22%20viewBox%3D%220%200%2050%2050%22%3E%3Ccircle%20cx%3D%2225%22%20cy%3D%2225%22%20r%3D%2225%22%20fill%3D%22%237c3aed%22%2F%3E%3Ctext%20x%3D%2225%22%20y%3D%2235%22%20font-size%3D%2224%22%20text-anchor%3D%22middle%22%20fill%3D%22%23fff%22%20font-family%3D%22Montserrat%22%3EC%3C%2Ftext%3E%3C%2Fsvg%3E'"/>
+    <div class="site-name">CANNA BANKA — Адмінка</div>
+</header>
+
+<main>
+    <div id="loginContainer" class="login-form">
+        <h2>Вхід для адміністратора</h2>
+        <input type="password" id="adminPassword" placeholder="Пароль">
+        <button id="loginBtn">Увійти</button>
+    </div>
+
+    <div id="adminPanel" class="admin-panel">
+        <h1>Управління товарами</h1>
+
+        <div class="admin-form">
+            <h3 style="margin-top:0; color:var(--secondary-purple);">✏️ Додати / Редагувати товар</h3>
+            <input type="text" id="prodName" placeholder="Назва товару" required>
+            <input type="text" id="prodPrice" placeholder="Ціна (наприклад, 300 грн)" required>
+            <textarea id="prodDesc" placeholder="Опис товару" rows="2"></textarea>
+            <input type="url" id="prodImage" placeholder="URL зображення (необов'язково)">
+            <select id="prodCategory" required>
+                <option value="Інше">Інше</option>
+            </select>
+            <div class="checkbox-group">
+                <input type="checkbox" id="prodInStock" checked>
+                <label for="prodInStock">В наявності</label>
+            </div>
+                <input type="checkbox" id="prodInStock" checked>
+                <label for="prodInStock">В наявності</label>
+            </div>
+            <div class="button-group">
+                <button id="addProductBtn">➕ Додати товар</button>
+                <div id="cancelEditBtn" class="cancel-btn" style="display: none;">Скасувати</div>
+            </div>
+        </div>
+
+        <div class="admin-form">
+            <h3 style="margin-top:0; color:var(--secondary-purple);">📂 Управління категоріями</h3>
+            <input type="text" id="catName" placeholder="Назва категорії" required>
+            <button id="addCategoryBtn">➕ Додати категорію</button>
+        </div>
+
+        <h2>Список категорій</h2>
+        <div id="categoriesList" class="categories-grid"></div>
+
+        <h2>Список товарів</h2>
+        <div id="productsList" class="products-grid"></div>
+
+        <div class="back-link">
+            <a href="index.html">← На головну</a>
+        </div>
+
+        <div id="adminLogoutBtn" class="logout-btn">🚪 Вийти</div>
+    </div>
+</main>
+
+<!-- Підключення Firebase -->
+<script src="https://www.gstatic.com/firebasejs/12.10.0/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/12.10.0/firebase-database-compat.js"></script>
+
+<script>
+// ========== Firebase ініціалізація ==========
+const firebaseConfig = {
+    apiKey: "AIzaSyCVUpqxBR3lO3PtI8_iZf67oTmDkgwbgiQ",
+    authDomain: "tovike-7469e.firebaseapp.com",
+    databaseURL: "https://tovike-7469e-default-rtdb.firebaseio.com",
+    projectId: "tovike-7469e",
+    storageBucket: "tovike-7469e.firebasestorage.app",
+    messagingSenderId: "155353904020",
+    appId: "1:155353904020:web:11aeeb61fa2ec202b51581",
+    measurementId: "G-07D4PERQE0"
+};
+
+firebase.initializeApp(firebaseConfig);
+const database = firebase.database();
+const productsRef = database.ref('products');
+const categoriesRef = database.ref('categories');
+const categoryOrderRef = database.ref('categoryOrder');
+
+// ========== АДМІН-РЕЖИМ ==========
+const ADMIN_PASSWORD = '1234'; // можна змінити
+
+let editingProductId = null;
+let updateTimer = null;
+
+// Перевірка URL параметра для автоматичного входу
+function checkUrlForAdmin() {
+    const urlParams = new URLSearchParams(window.location.search);
+    const adminParam = urlParams.get('admin');
+    if (adminParam === ADMIN_PASSWORD) {
+        localStorage.setItem('adminMode', 'true');
+        const newUrl = window.location.pathname + window.location.hash;
+        window.history.replaceState({}, document.title, newUrl);
+        showAdminPanel();
+    } else if (localStorage.getItem('adminMode') === 'true') {
+        showAdminPanel();
+    }
+}
+
+function showAdminPanel() {
+    document.getElementById('loginContainer').style.display = 'none';
+    document.getElementById('adminPanel').classList.add('visible');
+    loadProductsFromFirebase();
+    loadCategoriesFromFirebase();
+}
+
+function logout() {
+    localStorage.removeItem('adminMode');
+    document.getElementById('adminPanel').classList.remove('visible');
+    document.getElementById('loginContainer').style.display = 'block';
+    resetForm();
+}
+
+// Перетворення snapshot на масив
+function snapshotToArray(snapshot) {
+    const products = [];
+    snapshot.forEach(childSnapshot => {
+        const product = childSnapshot.val();
+        product.id = childSnapshot.key;
+        products.push(product);
+    });
+    return products;
+}
+
+// Завантаження товарів з Firebase
+function loadProductsFromFirebase() {
+    productsRef.on('value', snapshot => {
+        const products = snapshotToArray(snapshot);
+        renderProducts(products);
+    });
+}
+
+function loadCategoriesFromFirebase() {
+    // listen for category names and order list separately
+    categoriesRef.on('value', catSnap => {
+        let categories = catSnap.val() || {};
+        // migration: remove any old order objects, keep boolean flag
+        Object.keys(categories).forEach(name => {
+            if (categories[name] && typeof categories[name] === 'object') {
+                categoriesRef.child(name).set(true);
+                categories[name] = true;
+            }
+        });
+        categoryOrderRef.once('value', orderSnap => {
+            let orderArr = orderSnap.val() || [];
+            // remove names that were deleted
+            orderArr = orderArr.filter(n => categories.hasOwnProperty(n));
+            // append any new names at end
+            Object.keys(categories).forEach(name => {
+                if (!orderArr.includes(name)) orderArr.push(name);
+            });
+            // save back updated array (may be identical)
+            categoryOrderRef.set(orderArr);
+            renderCategories(categories, orderArr);
+        });
+    });
+}
+
+// re-render if the order list changes independently
+categoryOrderRef.on('value', snap => {
+    const orderArr = snap.val() || [];
+    categoriesRef.once('value', catSnap => {
+        const cats = catSnap.val() || {};
+        renderCategories(cats, orderArr);
+    });
+});
+
+function renderCategories(categories, orderArr) {
+    const container = document.getElementById('categoriesList');
+    let html = '';
+    const arr = orderArr || Object.keys(categories);
+    arr.forEach((name, i) => {
+        if (!categories.hasOwnProperty(name)) return;
+        html += `
+            <div class="category-card">
+                <div class="name">${name}</div>
+                <div class="card-actions">
+                    ${i>0?`<button class="edit-btn" onclick="moveCategory('${name}',-1)">▲</button>`:''}
+                    ${i< arr.length-1?`<button class="edit-btn" onclick="moveCategory('${name}',1)">▼</button>`:''}
+                    <button class="delete-cat-btn" onclick="deleteCategory('${name}')">✖</button>
+                </div>
+            </div>
+        `;
+    });
+    container.innerHTML = html || '<p style="color:#aaa;">Категорій немає.</p>';
+    updateCategorySelect(categories, orderArr);
+}
+
+function updateCategorySelect(categories, orderArr) {
+    const select = document.getElementById('prodCategory');
+    select.innerHTML = '<option value="Інше">Інше</option>';
+    const arr = orderArr && orderArr.length ? orderArr : Object.keys(categories);
+    arr.forEach(name => {
+        if (!categories.hasOwnProperty(name)) return;
+        const option = document.createElement('option');
+        option.value = name;
+        option.textContent = name;
+        select.appendChild(option);
+    });
+}
+
+function deleteCategory(categoryName) {
+    if (confirm(`Видалити категорію "${categoryName}"?`)) {
+        categoriesRef.child(categoryName).remove().then(() => {
+            // also remove from order list
+            categoryOrderRef.once('value', snap => {
+                const arr = snap.val() || [];
+                const idx = arr.indexOf(categoryName);
+                if (idx !== -1) {
+                    arr.splice(idx,1);
+                    categoryOrderRef.set(arr);
+                }
+            });
+            alert('Категорія видалена!');
+        }).catch(error => {
+            alert('Помилка: ' + error.message);
+        });
+    }
+}
+
+// перемістити категорію вгору (-1) чи вниз (+1) за допомогою порядкового масиву
+function moveCategory(name, direction) {
+    categoryOrderRef.once('value', snap => {
+        const arr = snap.val() || [];
+        const idx = arr.indexOf(name);
+        if (idx === -1) return;
+        const swapIdx = idx + direction;
+        if (swapIdx < 0 || swapIdx >= arr.length) return;
+        // exchange positions
+        [arr[idx], arr[swapIdx]] = [arr[swapIdx], arr[idx]];
+        categoryOrderRef.set(arr);
+    });
+}
+
+// Відображення товарів
+function renderProducts(products) {
+    const container = document.getElementById('productsList');
+    if (!container) return;
+    if (updateTimer) clearTimeout(updateTimer);
+
+    container.style.opacity = 0;
+    updateTimer = setTimeout(() => {
+        if (products.length === 0) {
+            container.innerHTML = '<p style="text-align:center; color:#aaa;">Товарів немає. Додайте перший товар.</p>';
+        } else {
+            let html = '';
+            products.forEach(prod => {
+                const imgHtml = prod.image ? `<img src="${prod.image}" alt="${prod.name}" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">` : '';
+                const placeholderHtml = `<div class="image-placeholder" style="${prod.image ? 'display:none;' : 'display:flex;'}">${prod.name}</div>`;
+                const stockStatus = prod.inStock === false 
+                    ? '<span class="out-of-stock">❌ Немає</span>' 
+                    : '<span class="in-stock">✅ В наявності</span>';
+                html += `
+                    <div class="product-card" data-id="${prod.id}">
+                        ${imgHtml}
+                        ${placeholderHtml}
+                        <h3>${prod.name}</h3>
+                        <div class="category">${prod.category || 'Без категорії'}</div>
+                        <div class="price">${prod.price}</div>
+                        <div class="desc">${prod.desc}</div>
+                        <div class="stock-status">${stockStatus}</div>
+                        <div class="card-actions">
+                            <button class="edit-btn" data-id="${prod.id}">✏️ Редагувати</button>
+                            <button class="delete-btn" data-id="${prod.id}">✖ Видалити</button>
+                        </div>
+                    </div>
+                `;
+            });
+            container.innerHTML = html;
+        }
+        container.style.opacity = 1;
+        updateTimer = null;
+    }, 150);
+}
+
+function resetForm() {
+    document.getElementById('prodName').value = '';
+    document.getElementById('prodPrice').value = '';
+    document.getElementById('prodDesc').value = '';
+    document.getElementById('prodImage').value = '';
+    document.getElementById('prodCategory').value = 'Інше';
+    document.getElementById('prodInStock').checked = true;
+    document.getElementById('addProductBtn').innerHTML = '➕ Додати товар';
+    document.getElementById('cancelEditBtn').style.display = 'none';
+    editingProductId = null;
+}
+
+function fillForm(product) {
+    document.getElementById('prodName').value = product.name;
+    document.getElementById('prodPrice').value = product.price;
+    document.getElementById('prodDesc').value = product.desc;
+    document.getElementById('prodImage').value = product.image || '';
+    document.getElementById('prodCategory').value = product.category || 'Інше';
+    document.getElementById('prodInStock').checked = product.inStock !== false; // за замовчуванням true
+    document.getElementById('addProductBtn').innerHTML = '✏️ Оновити товар';
+    document.getElementById('cancelEditBtn').style.display = 'block';
+    editingProductId = product.id;
+}
+
+// Додавання товару
+function addProduct(name, price, desc, image, category, inStock) {
+    if (!name || !price) return;
+    const cat = category.trim() || 'Інше';
+    productsRef.push({
+        name,
+        price,
+        desc,
+        image: image || '',
+        category: cat,
+        inStock: inStock
+    });
+    resetForm();
+}
+
+function updateProduct(id, name, price, desc, image, category, inStock) {
+    if (!id) return;
+    productsRef.child(id).update({
+        name,
+        price,
+        desc,
+        image: image || '',
+        category: category.trim() || 'Інше',
+        inStock: inStock
+    });
+    resetForm();
+}
+
+function deleteProduct(id) {
+    if (!confirm('Видалити товар?')) return;
+    productsRef.child(id).remove();
+    if (editingProductId === id) resetForm();
+}
+
+// Обробники
+document.getElementById('loginBtn').addEventListener('click', () => {
+    const pwd = document.getElementById('adminPassword').value;
+    if (pwd === ADMIN_PASSWORD) {
+        localStorage.setItem('adminMode', 'true');
+        showAdminPanel();
+    } else {
+        alert('Невірний пароль');
+    }
+});
+
+document.getElementById('addProductBtn').addEventListener('click', () => {
+    const name = document.getElementById('prodName').value.trim();
+    const price = document.getElementById('prodPrice').value.trim();
+    const desc = document.getElementById('prodDesc').value.trim();
+    const image = document.getElementById('prodImage').value.trim();
+    const category = document.getElementById('prodCategory').value.trim();
+    const inStock = document.getElementById('prodInStock').checked;
+    if (!name || !price) {
+        alert('Заповніть назву та ціну');
+        return;
+    }
+    if (editingProductId) {
+        updateProduct(editingProductId, name, price, desc, image, category, inStock);
+    } else {
+        addProduct(name, price, desc, image, category, inStock);
+    }
+});
+
+document.getElementById('cancelEditBtn').addEventListener('click', resetForm);
+
+document.getElementById('productsList').addEventListener('click', (e) => {
+    const target = e.target;
+    if (target.classList.contains('delete-btn')) {
+        const id = target.dataset.id;
+        if (id) deleteProduct(id);
+    } else if (target.classList.contains('edit-btn')) {
+        const id = target.dataset.id;
+        if (id) {
+            productsRef.child(id).once('value', snapshot => {
+                const product = snapshot.val();
+                if (product) {
+                    product.id = id;
+                    fillForm(product);
+                }
+            });
+        }
+    }
+});
+
+// Додавання категорії
+const addCatBtn = document.getElementById('addCategoryBtn');
+if (addCatBtn) {
+    addCatBtn.addEventListener('click', () => {
+        const categoryName = document.getElementById('catName').value.trim();
+        if (categoryName) {
+            // add node and append to order list (guard against duplicates)
+            const updates = {};
+            updates[categoryName] = true;
+            categoriesRef.update(updates).then(() => {
+                categoryOrderRef.once('value', snap => {
+                    const arr = snap.val() || [];
+                    // only add if not already present (the general listener may have pushed it)
+                    if (!arr.includes(categoryName)) {
+                        arr.push(categoryName);
+                        categoryOrderRef.set(arr);
+                    }
+                });
+                document.getElementById('catName').value = '';
+                alert('Категорія додана!');
+            }).catch(error => {
+                alert('Помилка: ' + error.message);
+            });
+        } else {
+            alert('Введіть назву категорії.');
+        }
+    });
+}
+
+document.getElementById('adminLogoutBtn').addEventListener('click', logout);
+
+// Ініціалізація
+checkUrlForAdmin();
+</script>
+</body>
+</html>
