@@ -211,6 +211,20 @@
             <button id="addCategoryBtn">➕ Додати категорію</button>
         </div>
 
+        <div class="admin-form">
+            <h3 style="margin-top:0; color:var(--secondary-purple);">🎯 Банер промо (заголовок для сайту)</h3>
+            <textarea id="promoInput" placeholder="Текст банера" rows="3"></textarea>
+            <div class="checkbox-group">
+                <input type="checkbox" id="promoEnabled">
+                <label for="promoEnabled">Показувати банер</label>
+            </div>
+            <div class="button-group">
+                <button id="savePromoBtn">💾 Зберегти банер</button>
+                <button id="clearDismissBtn" class="cancel-btn">♻ Скинути прихований стан</button>
+            </div>
+            <div id="promoPreview" style="text-align:center; color:#aaa; font-size:13px; margin-top:8px;">Прев'ю банера з'явиться тут</div>
+        </div>
+
         <h2>Список категорій</h2>
         <div id="categoriesList" class="categories-grid"></div>
 
@@ -247,6 +261,40 @@ const database = firebase.database();
 const productsRef = database.ref('products');
 const categoriesRef = database.ref('categories');
 const categoryOrderRef = database.ref('categoryOrder');
+const promoRef = database.ref('promoBanner');
+
+// Загрузка/сохранение банера для адмінки
+function initPromoAdmin() {
+    const input = document.getElementById('promoInput');
+    const enabled = document.getElementById('promoEnabled');
+    const saveBtn = document.getElementById('savePromoBtn');
+    const clearDismiss = document.getElementById('clearDismissBtn');
+    const preview = document.getElementById('promoPreview');
+    if (!input || !enabled || !saveBtn) return;
+
+    promoRef.on('value', snap => {
+        const val = snap.val() || {};
+        input.value = val.text || '';
+        enabled.checked = val.enabled !== false;
+        preview.textContent = input.value || '(порожній текст)';
+    });
+
+    input.addEventListener('input', () => {
+        preview.textContent = input.value || '(порожній текст)';
+    });
+
+    saveBtn.addEventListener('click', () => {
+        const payload = { text: input.value || '', enabled: !!enabled.checked };
+        promoRef.set(payload).then(() => alert('Банер збережено')).catch(err => alert('Помилка: ' + err.message));
+    });
+
+    clearDismiss.addEventListener('click', () => {
+        localStorage.removeItem('promoDismissed');
+        alert('Локальний прихований стан банера скинуто для цього браузера');
+    });
+}
+
+window.addEventListener('load', () => setTimeout(initPromoAdmin, 200));
 
 // ========== АДМІН-РЕЖИМ ==========
 const ADMIN_PASSWORD = '1234'; // можна змінити
