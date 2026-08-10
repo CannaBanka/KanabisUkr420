@@ -36,16 +36,48 @@
 
         header {
             display: flex; align-items: center; padding: 12px 20px;
-            background-color: var(--card-dark); border-bottom: 1px solid var(--border-dark);
-            position: sticky; top: 0; z-index: 1000;
+            background: radial-gradient(circle at top left, rgba(28,12,58,0.98), rgba(18,8,38,0.98));
+            border-bottom: 1px solid rgba(124,58,237,0.28);
+            position: sticky; top: 0; z-index: 1000; overflow: hidden;
+        }
+        header::before,
+        header::after {
+            content: '';
+            position: absolute; inset: 0;
+            pointer-events: none; opacity: 0.8;
+            background-repeat: no-repeat; background-size: 250% 250%;
+            filter: blur(30px);
+        }
+        header::before {
+            background-image: radial-gradient(circle at 18% 35%, rgba(124,58,237,0.55), transparent 28%),
+                              radial-gradient(circle at 75% 18%, rgba(168,85,247,0.42), transparent 24%),
+                              radial-gradient(circle at 60% 85%, rgba(255,255,255,0.12), transparent 24%);
+            animation: smokeDrift1 16s ease-in-out infinite;
+        }
+        header::after {
+            background-image: radial-gradient(circle at 25% 75%, rgba(124,58,237,0.32), transparent 24%),
+                              radial-gradient(circle at 82% 42%, rgba(255,255,255,0.14), transparent 20%);
+            animation: smokeDrift2 20s ease-in-out infinite;
+        }
+        @keyframes smokeDrift1 {
+            0% { transform: translate3d(0,0,0) scale(0.98); opacity: 0.85; }
+            50% { transform: translate3d(22px,-14px,0) scale(1.02); opacity: 0.6; }
+            100% { transform: translate3d(0,0,0) scale(0.98); opacity: 0.85; }
+        }
+        @keyframes smokeDrift2 {
+            0% { transform: translate3d(0,0,0) scale(0.98); opacity: 0.75; }
+            50% { transform: translate3d(-22px,12px,0) scale(1.03); opacity: 0.55; }
+            100% { transform: translate3d(0,0,0) scale(0.98); opacity: 0.75; }
         }
 
         .logo {
             height: 44px; width: 44px; border-radius: 50%; object-fit: cover;
             background: var(--primary-purple);
+            box-shadow: 0 0 0 1px rgba(255,255,255,0.08), 0 12px 24px rgba(124,58,237,0.25);
         }
         .site-name {
             flex: 1; text-align: center; font-family: 'Montserrat'; font-size: 20px; font-weight: 700;
+            position: relative; z-index: 1;
         }
 
         main {
@@ -74,17 +106,55 @@
             display: flex; justify-content: center; gap: 20px; flex-wrap: wrap; margin-bottom: 40px;
         }
         .photo-block {
-            background: #1e1b2e; border: 1px solid var(--border-dark); width: 100%; max-width: 320px;
-            padding: 15px; border-radius: 16px; text-align: left;
-            transition: transform 0.2s ease, border-color 0.2s ease;
+            background: linear-gradient(180deg, rgba(40, 28, 58, 0.95), rgba(22, 17, 38, 0.9));
+            border: 1px solid rgba(255,255,255,0.08);
+            width: 100%; max-width: 320px;
+            padding: 0; border-radius: 24px; text-align: left;
+            transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
+            overflow: hidden; box-shadow: 0 12px 30px rgba(0,0,0,0.25);
         }
-        .photo-block:hover { transform: translateY(-5px); border-color: var(--secondary-purple); }
+        .photo-block:hover {
+            transform: translateY(-6px);
+            border-color: rgba(168,85,247,0.45);
+            box-shadow: 0 22px 42px rgba(124,58,237,0.22);
+        }
         .photo-block img {
-            width: 100%; height: 180px; object-fit: cover; border-radius: 12px; margin-bottom: 12px;
-            background: #222;
+            width: 100%; height: 190px; object-fit: cover; display: block;
+            transition: transform 0.4s ease;
         }
-        .photo-title { font-family: 'Montserrat'; font-weight: 700; font-size: 18px; margin-bottom: 6px; color: #fff; }
-        .photo-text { font-size: 14px; line-height: 1.5; color: #ccc; }
+        .photo-block:hover img { transform: scale(1.03); }
+        .photo-block .photo-content {
+            padding: 18px 18px 20px;
+        }
+        .photo-title { font-family: 'Montserrat'; font-weight: 700; font-size: 19px; margin-bottom: 8px; color: #f8f7ff; letter-spacing: 0.02em; }
+        .photo-text { font-size: 14px; line-height: 1.65; color: #d3cfe6; margin: 0; }
+
+        .features-row {
+            display: grid; grid-template-columns: repeat(3, minmax(180px, 1fr)); gap: 12px;
+            margin: 22px auto 8px; max-width: 980px; width: 100%; text-align: left;
+        }
+        .feature-card {
+            background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.08);
+            border-radius: 22px; padding: 18px 16px; display: flex; align-items: flex-start;
+            gap: 14px; transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
+            min-height: 110px;
+            backdrop-filter: blur(8px);
+        }
+        .feature-card:hover { transform: translateY(-5px); border-color: rgba(168,85,247,0.4); box-shadow: 0 20px 40px rgba(124,58,237,0.16); }
+        .feature-icon {
+            width: 44px; height: 44px; border-radius: 14px; display: grid; place-items: center;
+            font-size: 18px; color: #fff; background: linear-gradient(135deg, rgba(124,58,237,0.9), rgba(168,85,247,0.75));
+            box-shadow: 0 8px 18px rgba(124,58,237,0.2);
+            animation: iconPulse 2.4s ease-in-out infinite;
+        }
+        .feature-content { display: grid; gap: 5px; }
+        .feature-title { margin: 0; font-size: 15px; font-family: 'Montserrat'; font-weight: 700; color: #fff; }
+        .feature-description { margin: 0; font-size: 13px; line-height: 1.45; color: #c8c3d9; }
+
+        @keyframes iconPulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.08); }
+        }
 
         .faq-container {
             margin-top: 30px; max-width: 800px; margin-left: auto; margin-right: auto;
@@ -318,18 +388,123 @@
 
         /* Посилання на адмінку видалено */
 
+        /* Промо-баннер */
+        .promo-banner {
+            position: sticky; top: 64px; /* под шапкой */
+            margin: 8px auto; max-width: 980px; width: calc(100% - 34px);
+            background: linear-gradient(90deg, rgba(124,58,237,0.14), rgba(168,85,247,0.06));
+            color: #fff; border: 1px solid rgba(124,58,237,0.12);
+            padding: 8px 14px; border-radius: 12px; display: flex; align-items: center;
+            justify-content: center; gap: 12px; font-size: 13px; z-index: 1200;
+            box-shadow: 0 6px 18px rgba(0,0,0,0.45); backdrop-filter: blur(4px);
+        }
+        .promo-text { max-width: 100%; color: #fff; opacity: 0.95; text-align: left; overflow: hidden; }
+        .promo-text .promo-inner { display: inline-block; white-space: nowrap; padding-left: 8px; }
+        @keyframes marquee {
+            0% { transform: translateX(100%); }
+            100% { transform: translateX(-100%); }
+        }
+        .promo-text .promo-inner {
+            animation: marquee 14s linear infinite;
+        }
+
+        .payment-options {
+            display: inline-flex; gap: 12px; justify-content: center; flex-wrap: wrap;
+            margin: 8px auto 22px; padding: 0; list-style: none;
+        }
+        .payment-chip {
+            display: inline-flex; align-items: center; gap: 10px;
+            background: linear-gradient(180deg, rgba(255,255,255,0.08), rgba(255,255,255,0.04));
+            border: 1px solid rgba(169,85,247,0.25);
+            color: #fff; border-radius: 32px; padding: 12px 18px;
+            font-size: 14px; font-weight: 700; min-width: 160px; justify-content: center;
+            backdrop-filter: blur(10px); box-shadow: 0 18px 40px rgba(124,58,237,0.12);
+            transition: transform 0.25s ease, box-shadow 0.25s ease;
+        }
+        .payment-chip:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 24px 48px rgba(124,58,237,0.18);
+        }
+        .payment-chip span {
+            display: inline-flex; align-items: center; justify-content: center;
+            width: 32px; height: 32px; border-radius: 50%; background: radial-gradient(circle at top left, rgba(255,255,255,0.35), rgba(124,58,237,0.3));
+            font-size: 16px; box-shadow: inset 0 0 8px rgba(255,255,255,0.18);
+            animation: iconGlow 2.4s ease-in-out infinite;
+        }
+        .payment-chip:nth-child(1) span { animation-delay: 0s; }
+        .payment-chip:nth-child(2) span { animation-delay: 0.2s; }
+
+        .hero-decor {
+            position: absolute; top: 40px; left: 50%; width: 100%; max-width: 980px; height: 280px;
+            pointer-events: none; transform: translateX(-50%); z-index: 0;
+        }
+        .hero-decor .blob {
+            position: absolute; border-radius: 50%; filter: blur(42px); opacity: 0.65;
+        }
+        .hero-decor .blob-1 {
+            width: 240px; height: 240px; background: rgba(168,85,247,0.35);
+            top: -40px; left: -40px; animation: blobFloat 10s ease-in-out infinite;
+        }
+        .hero-decor .blob-2 {
+            width: 180px; height: 180px; background: rgba(124,58,237,0.28);
+            top: 40px; right: -30px; animation: blobFloat 12s ease-in-out infinite;
+        }
+        .hero-decor .blob-3 {
+            width: 140px; height: 140px; background: rgba(255,255,255,0.12);
+            bottom: 0; left: 52%; animation: blobFloat 8s ease-in-out infinite;
+        }
+        .feature-card {
+            background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.08);
+            border-radius: 22px; padding: 18px 16px; display: flex; align-items: flex-start;
+            gap: 14px; transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
+            min-height: 110px; backdrop-filter: blur(8px);
+        }
+        .feature-card:hover { transform: translateY(-5px); border-color: rgba(168,85,247,0.4); box-shadow: 0 20px 40px rgba(124,58,237,0.16); }
+        .feature-icon {
+            width: 44px; height: 44px; border-radius: 14px; display: grid; place-items: center;
+            font-size: 18px; color: #fff; background: linear-gradient(135deg, rgba(124,58,237,0.9), rgba(168,85,247,0.75));
+            box-shadow: 0 8px 18px rgba(124,58,237,0.2);
+            animation: iconPulse 2.4s ease-in-out infinite;
+        }
+        .feature-content { display: grid; gap: 5px; }
+        .feature-title { margin: 0; font-size: 15px; font-family: 'Montserrat'; font-weight: 700; color: #fff; }
+        .feature-description { margin: 0; font-size: 13px; line-height: 1.45; color: #c8c3d9; }
+
+        @keyframes iconGlow {
+            0%, 100% { box-shadow: inset 0 0 8px rgba(255,255,255,0.18), 0 0 0 rgba(255,255,255,0); }
+            50% { box-shadow: inset 0 0 12px rgba(255,255,255,0.3), 0 0 18px rgba(168,85,247,0.35); }
+        }
+        @keyframes blobFloat {
+            0%, 100% { transform: translateY(0) scale(1); }
+            50% { transform: translateY(10px) scale(1.02); }
+        }
+        @keyframes iconPulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.08); }
+        }
+
         @media (max-width: 480px) {
+            html, body { min-height: auto; }
+            body { padding-bottom: 10px; }
             header { padding: 8px 12px; }
             .logo { height: 40px; width: 40px; }
             .site-name { font-size: 18px; }
+            .button-grid { max-width: 100%; margin: 20px auto; }
             .button-primary { padding: 14px 16px; font-size: 15px; }
-            .welcome-text { font-size: 18px; }
-            .status-text { font-size: 14px; }
-            .photo-block { max-width: 100%; padding: 12px; }
+            .welcome-text { font-size: 18px; margin-top: 24px; }
+            .status-text { font-size: 14px; margin-bottom: 16px; }
+            .promo-banner { width: calc(100% - 20px); padding: 10px 12px; border-radius: 18px; }
+            .promo-text .promo-inner { font-size: 14px; }
+            .payment-options { gap: 8px; margin-bottom: 18px; }
+            .payment-chip { min-width: 0; flex: 1 1 calc(50% - 10px); max-width: calc(50% - 10px); padding: 10px 12px; font-size: 13px; }
+            .payment-chip span { width: 28px; height: 28px; }
+            .photos { gap: 14px; }
+            .photo-block { width: 100%; padding: 12px; }
             .photo-title { font-size: 17px; }
             .photo-text { font-size: 13px; }
+            .faq-container { padding-top: 18px; }
             .faq-title { font-size: 20px; }
-            .faq-question { font-size: 15px; padding: 14px 0; }
+            .faq-question { font-size: 15px; padding: 12px 0; }
             .order-notification { left: 10px; right: 10px; bottom: 70px; padding: 10px 15px; }
             .chat-button { width: 50px; height: 50px; font-size: 22px; right: 10px; bottom: 10px; }
             .modal-content { padding: 16px; }
@@ -347,6 +522,12 @@
             .rules-modal-content { padding: 16px; max-width: 95%; }
             .rules-modal-header h2 { font-size: 18px; }
             .rules-content { font-size: 13px; }
+            .hero-decor { display: none; }
+            .features-row { grid-template-columns: 1fr; gap: 10px; margin: 18px auto 10px; }
+            .feature-card { flex-direction: row; padding: 14px 14px; min-height: auto; }
+            .feature-icon { width: 38px; height: 38px; font-size: 16px; }
+            .feature-title { font-size: 14px; }
+            .feature-description { font-size: 12px; }
         }
     </style>
 </head>
@@ -357,7 +538,17 @@
     <div class="site-name">CANNA BANKA</div>
 </header>
 
+<!-- Промо-баннер (текст редактируется через админку) -->
+<div id="promoBanner" class="promo-banner" style="display:none;">
+    <div id="promoText" class="promo-text"><div class="promo-inner"></div></div>
+</div>
+
 <main>
+    <div class="hero-decor">
+        <div class="blob blob-1"></div>
+        <div class="blob blob-2"></div>
+        <div class="blob blob-3"></div>
+    </div>
     <div class="button-grid">
         <a href="https://t.me/KanabUA2024" class="button-primary">🛒 ЗАМОВИТИ</a>
         <button id="rulesBtn" class="button-primary">📖ПРАВИЛА МАГАЗИНУ</button>
@@ -368,22 +559,56 @@
 
     <div class="welcome-text">Ми працюємо, щоб Ви відпочивали.</div>
     <div class="status-text">Працюємо по всій Україні 🇺🇦 — ONLINE</div>
+    <div class="payment-options">
+        <div class="payment-chip"><span>💳</span> Оплата картою</div>
+        <div class="payment-chip"><span>₿</span> Оплата криптою</div>
+    </div>
+
+    <div class="features-row">
+        <div class="feature-card">
+            <div class="feature-icon">⚡</div>
+            <div class="feature-content">
+                <h3 class="feature-title">Швидка обробка</h3>
+                <p class="feature-description">Замовлення обробляються миттєво, доставка починається без затримок.</p>
+            </div>
+        </div>
+        <div class="feature-card">
+            <div class="feature-icon">🛡️</div>
+            <div class="feature-content">
+                <h3 class="feature-title">Анонімність</h3>
+                <p class="feature-description">Ваші дані не зберігаються, спілкування проходить лише через Telegram.</p>
+            </div>
+        </div>
+        <div class="feature-card">
+            <div class="feature-icon">✨</div>
+            <div class="feature-content">
+                <h3 class="feature-title">Гарантія якості</h3>
+                <p class="feature-description">Товари проходять перевірку, щоб ви отримували тільки робочий продукт.</p>
+            </div>
+        </div>
+    </div>
 
     <div class="photos">
         <div class="photo-block">
             <img src="1.jpg" alt="Indica">
-            <div class="photo-title">Indica</div>
-            <div class="photo-text">Містить вищий рівень CBD і нижчий рівень THC. Ефект: розслабляючий, седативний.</div>
+            <div class="photo-content">
+                <div class="photo-title">Indica</div>
+                <div class="photo-text">Містить вищий рівень CBD і нижчий рівень THC. Ефект: розслабляючий, седативний.</div>
+            </div>
         </div>
         <div class="photo-block">
             <img src="2.png" alt="Hybrid">
-            <div class="photo-title">Hybrid</div>
-            <div class="photo-text">Поєднує в собі риси Sativa та Indica, пропонуючи збалансований ефект.</div>
+            <div class="photo-content">
+                <div class="photo-title">Hybrid</div>
+                <div class="photo-text">Поєднує в собі риси Sativa та Indica, пропонуючи збалансований ефект.</div>
+            </div>
         </div>
         <div class="photo-block">
             <img src="3.png" alt="Sativa">
-            <div class="photo-title">Sativa</div>
-            <div class="photo-text">Має вищий рівень THC, що забезпечує енергійний, стимулюючий ефект.</div>
+            <div class="photo-content">
+                <div class="photo-title">Sativa</div>
+                <div class="photo-text">Має вищий рівень THC, що забезпечує енергійний, стимулюючий ефект.</div>
+            </div>
         </div>
     </div>
 
@@ -548,6 +773,39 @@ const firebaseConfig = {
 
 firebase.initializeApp(firebaseConfig);
 const database = firebase.database();
+
+// Промо-баннер: читаем текст и флаг отображения из Firebase; бегущая строка, не требует закрытия
+const promoRef = database.ref('promoBanner');
+function initPromo() {
+    const promoEl = document.getElementById('promoBanner');
+    const promoTextEl = document.getElementById('promoText');
+    if (!promoEl || !promoTextEl) return;
+    let inner = promoTextEl.querySelector('.promo-inner');
+    if (!inner) {
+        inner = document.createElement('div');
+        inner.className = 'promo-inner';
+        promoTextEl.appendChild(inner);
+    }
+
+    promoRef.on('value', snap => {
+        const val = snap.val() || {};
+        const text = val.text || 'Скидка 10% при замовленні від 1000₴';
+        const enabled = val.enabled !== false;
+        inner.textContent = text;
+        if (enabled) {
+            promoEl.style.display = 'flex';
+        } else {
+            promoEl.style.display = 'none';
+            return;
+        }
+        // adjust animation speed based on text length
+        const len = inner.textContent.length || 20;
+        const duration = Math.max(8, Math.min(30, Math.floor(len / 4) + 8));
+        inner.style.animationDuration = duration + 's';
+    });
+}
+
+window.addEventListener('load', initPromo);
 
 // ========== БАЗОВІ ФУНКЦІЇ ==========
 document.querySelectorAll('.faq-question').forEach(button => {
@@ -882,6 +1140,7 @@ document.getElementById('refreshPriceBtn').addEventListener('click', () => {
 </script>
 </body>
 </html>
+
 
 
 
