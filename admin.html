@@ -26,251 +26,67 @@ small,output{color:#ccb4ef;white-space:pre-wrap;overflow-wrap:anywhere}
 <main><p id="msg" role="status"></p>
 <form id="login">
 <h1>Вхід для адміністратора</h1>
-<label>Електронна пошта<input id="email" type="email" autocomplete="username" required></label>
 <label>Пароль<input id="pwd" type="password" autocomplete="current-password" required></label>
-<button id="enter" disabled>Увійти</button><a href="index.html">← На головну</a>
-</form>
-<div id="panel"></div>
-<template id="controls">
-<section>
-<div class="row"><h1>Керування магазином</h1><button class="alt" id="exit">Вийти</button></div>
-<details id="security">
-<summary style="cursor:pointer;padding:12px 0;color:#ceb4ff">Змінити пароль</summary>
-<form id="passwordForm">
-<h2>Безпека облікового запису</h2>
-<input id="account" type="email" autocomplete="username" readonly hidden>
-<label>Поточний пароль<input type="password" id="current" autocomplete="current-password" required></label>
-<label>Новий пароль<input type="password" id="next" autocomplete="new-password" minlength="12" required></label>
-<small>Використайте щонайменше 12 символів. Після зміни пароля потрібно буде увійти знову.</small>
-<label>Повторіть новий пароль<input type="password" id="repeat" autocomplete="new-password" required></label>
-<div class="row"><button id="change">Зберегти новий пароль</button><button type="button" class="alt" id="closePassword">Скасувати</button></div>
-</form></details>
-<div class="grid">
-<form id="product">
-<h2 id="title">Новий товар</h2>
-<label>Назва<input id="name" required></label>
-<label>Ціна<input id="price" placeholder="300 грн" required></label>
-<label>Опис<textarea id="desc" rows="4"></textarea></label>
-<label>Посилання на зображення<input type="url" id="image" placeholder="https://"></label>
-<label>Категорія<select id="category" required></select></label>
-<label><input type="checkbox" checked id="stock"> У наявності</label>
-<button id="save">Додати товар</button><button type="button" class="alt" id="cancel" hidden>Скасувати</button>
-</form>
-<aside>
-<form id="cats"><h2>Категорії</h2>
-<label>Нова категорія<input id="cat" required></label><button>Додати категорію</button>
-<section id="list"></section></form>
-<form id="promo"><h2>Промобанер</h2>
-<label>Текст банера<textarea id="banner" rows="3"></textarea></label>
-<label><input type="checkbox" id="enabled"> Показувати банер</label>
-<output id="preview"></output><button>Зберегти банер</button>
-<button class="alt" type="button" id="dismiss">Скинути приховування в цьому браузері</button></form>
-</aside></div>
-<h2>Товари</h2><div class="grid" id="items"></div><a href="index.html">← На головну</a>
-</section></template></main>
-<script src="https://www.gstatic.com/firebasejs/12.10.0/firebase-app-compat.js"></script>
-<script src="https://www.gstatic.com/firebasejs/12.10.0/firebase-auth-compat.js"></script>
-<script src="https://www.gstatic.com/firebasejs/12.10.0/firebase-database-compat.js"></script>
+<details><summary>Вхід у Firebase за потреби</summary>
+<label>Пошта Firebase<input id="email" type="email" autocomplete="username"></label>
+<label>Пароль Firebase<input id="fp" type="password" autocomplete="current-password"></label>
+</details>
+<button id="enter" disabled>Увійти</button><a href="index.html">← На головну</a></form>
+<div id="panel"></div></main>
+<script id="sealed" type="application/octet-stream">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</script>
 <script>
 'use strict';
-const $=id=>document.getElementById(id), notify=t=>$('msg').textContent=t;
-const login=$('login'),panel=$('panel');
-let auth,db,session=null;
-async function start(){
- firebase.initializeApp({
- apiKey:"AIzaSyCVUpqxBR3lO3PtI8_iZf67oTmDkgwbgiQ",
- authDomain:"tovike-7469e.firebaseapp.com",
- databaseURL:"https://tovike-7469e-default-rtdb.firebaseio.com",
- projectId:"tovike-7469e",appId:"1:155353904020:web:11aeeb61fa2ec202b51581"
- },'admin');
- const app=firebase.app('admin');
- auth=app.auth(); db=app.database();
- await auth.setPersistence(firebase.auth.Auth.Persistence.NONE);
- await auth.signOut();
- auth.onAuthStateChanged(user=>{if(session&&user?.uid!==session.uid)lock('Сеанс завершено')});
+const enc=new TextEncoder();
+async function key(p,salt){
+ const material=await crypto.subtle.importKey('raw',enc.encode(p),'PBKDF2',false,['deriveKey']);
+ return crypto.subtle.deriveKey({name:'PBKDF2',salt,iterations:600000,hash:'SHA-256'},material,{name:'AES-GCM',length:256},false,['encrypt','decrypt'])
+}
+async function unlock(p){
+ const raw=Uint8Array.from(atob(payload),c=>c.charCodeAt(0));
+ return crypto.subtle.decrypt({name:'AES-GCM',iv:raw.slice(16,28)},await key(p,raw.slice(0,16)),raw.slice(28))
+}
+async function seal(p,bytes){
+ const salt=crypto.getRandomValues(new Uint8Array(16)),iv=crypto.getRandomValues(new Uint8Array(12));
+ const cipher=await crypto.subtle.encrypt({name:'AES-GCM',iv},await key(p,salt),bytes);
+ return btoa(String.fromCharCode(...salt,...iv,...new Uint8Array(cipher)))
+}
+const $=id=>document.getElementById(id),notify=t=>$('msg').textContent=t;
+const payload=$('sealed').textContent.trim(),login=$('login'),panel=$('panel');
+let original,session=null;
+window.addEventListener('DOMContentLoaded',()=>{
+ original='<!doctype html>\n'+document.documentElement.outerHTML;
+ if(!window.crypto?.subtle)return notify('Відкрийте сторінку через HTTPS у сучасному браузері.');
  $('enter').disabled=false;
+});
+function load(name){
+ return new Promise((resolve,reject)=>{
+ const tag=document.createElement('script');
+ tag.src='https://www.gstatic.com/firebasejs/12.10.0/firebase-'+name+'-compat.js';
+ tag.onload=resolve;tag.onerror=reject;document.head.append(tag)
+ })
 }
-async function lock(message=''){
- const old=session;session=null;
- old?.stop.forEach(fn=>fn());
- panel.replaceChildren();login.hidden=false;login.style.display='';login.reset();
- notify(message);$('enter').disabled=true;
- try{await auth.signOut();$('enter').disabled=false}catch{location.reload()}
-}
-login.onsubmit=async e=>{
- e.preventDefault();if($('enter').disabled||session)return;
- $('enter').disabled=true;notify('Перевіряємо доступ…');
+login.onsubmit=async event=>{
+ event.preventDefault();
+ if($('enter').disabled)return;
+ $('enter').disabled=true;notify('Перевіряємо пароль…');
+ let contents;
+ try{contents=JSON.parse(new TextDecoder().decode(await unlock($('pwd').value)))}
+ catch{notify('Неправильний пароль або пошкоджений файл.');$('enter').disabled=false;return}
+ finally{$('pwd').value=''}
+ const email=$('email').value.trim(),fp=$('fp').value;
+ login.reset();
  try{
- const pending=auth.signInWithEmailAndPassword($('email').value.trim(),$('pwd').value);
- $('pwd').value='';
- const {user}=await pending;
- await db.ref('adminAccess').get();
- if(auth.currentUser?.uid!==user.uid)throw Error();
- session={uid:user.uid,stop:[]};
- login.style.display='none';notify('');mount(session)
- }catch{await lock('Вхід не виконано. Перевірте пошту, пароль, з’єднання та права доступу.')}
+ for(const lib of ['app','auth','database'])if(!document.getElementById('sdk-'+lib)){await load(lib);document.head.lastElementChild.id='sdk-'+lib}
+ const script=document.createElement('script');script.textContent=contents[1];document.head.append(script);script.remove();
+ session={stop:[]};panel.hidden=true;panel.innerHTML=contents[0];notify('');
+ await mount(session,email,fp);login.style.display='none';panel.hidden=false
+ }catch{
+ session=null;panel.replaceChildren();
+ if(window.firebase?.apps?.length)await firebase.app('admin').delete().catch(()=>{});
+ notify('Не вдалося підключити Firebase. Перевірте інтернет і дані входу Firebase.');
+ $('enter').disabled=false
+ }
 };
-window.addEventListener('pagehide',()=>{if(session)lock()});
+window.addEventListener('pagehide',()=>{panel.replaceChildren();login.reset()});
 window.addEventListener('pageshow',e=>{if(e.persisted)location.reload()});
-function mount(active){
- panel.replaceChildren($('controls').content.cloneNode(true));
- $('exit').onclick=()=>lock();
- const products=db.ref('products'),order=db.ref('categoryOrder'),promo=db.ref('promoBanner');
- let names=[],sequence=[],sorted=[],editing=null;
- const ready=new Set();
- const live=()=>active===session;
- const form=$('passwordForm'), change=$('change'), security=$('security');
- $('account').defaultValue=auth.currentUser.email;
- $('closePassword').onclick=()=>{security.open=false;form.reset()};
- security.ontoggle=()=>{if(!security.open)form.reset()};
- form.onsubmit=async event=>{
-  event.preventDefault();
-  if(!live()||change.disabled)return;
-  const user=auth.currentUser;
-  if(user?.uid!==active.uid)return lock('Увійдіть повторно');
-  const password=$('next').value;
-  if([...password].length<12)return notify('Введіть щонайменше 12 символів');
-  if(password!==$('repeat').value)return notify('Нові паролі не збігаються');
-  if(password===$('current').value)return notify('Оберіть пароль, відмінний від поточного');
-  const credential=firebase.auth.EmailAuthProvider.credential(user.email,$('current').value);
-  form.reset();
-  const controls=[change,$('closePassword'),$('exit'),$('current'),$('next'),$('repeat')];
-  controls.forEach(c=>c.disabled=true);
-  notify('Перевіряємо поточний пароль…');
-  try{
-   await user.reauthenticateWithCredential(credential);
-   if(!live()||auth.currentUser?.uid!==active.uid)return;
-   await user.updatePassword(password);
-   if(live())await lock('Пароль змінено. Увійдіть із новим паролем.');
-  }catch(error){
-   if(!live())return;
-   const messages={
-    'auth/invalid-credential':'Перевірте поточний пароль.',
-    'auth/wrong-password':'Перевірте поточний пароль.',
-    'auth/too-many-requests':'Забагато спроб. Спробуйте пізніше.',
-    'auth/weak-password':'Оберіть надійніший пароль.',
-    'auth/password-does-not-meet-requirements':'Новий пароль не відповідає вимогам Firebase.',
-    'auth/network-request-failed':'Перевірте з’єднання та спробуйте увійти знову.'
-   };
-   notify(messages[error.code]||'Не вдалося підтвердити зміну пароля. Увійдіть повторно.');
-  }finally{controls.forEach(c=>c.disabled=false)}
- };
- function watch(ref,fn){
- const cb=s=>{if(live()){ready.add(ref.key);fn(s.val())}};
- ref.on('value',cb,()=>{if(live())lock('Доступ до бази заборонено')});
- active.stop.push(()=>ref.off('value',cb))
- }
- function action(btn,fn){
- if(!live()||btn.disabled)return;
- btn.disabled=true;notify('');
- Promise.resolve().then(fn).then(()=>{if(live())notify('Зміни збережено')})
- .catch(err=>{if(live())notify(err.userMessage||'Не вдалося зберегти. Перевірте права доступу й з’єднання.')})
- .finally(()=>btn.disabled=false)
- }
- function requireValue(ok,userMessage){if(!ok)throw {userMessage}}
- function submit(id,fn){$(id).onsubmit=e=>{e.preventDefault();action(e.submitter||$(id).querySelector('button'),fn)}}
- function node(tag,text='',cls=''){const n=document.createElement(tag);n.textContent=text;n.className=cls;return n}
- function button(label,fn,cls='alt'){
- const b=node('button',label,cls);b.type='button';b.onclick=()=>fn(b);return b
- }
- function renderCats(){
- sorted=[...new Set([...sequence.filter(n=>names.includes(n)),...names])];
- const sel=$('category'),prev=sel.value;
- sel.replaceChildren(...Array.from(new Set(['Інше',...sorted]),n=>new Option(n,n)));
- if(sorted.includes(prev))sel.value=prev;
- $('list').replaceChildren();
- sorted.forEach((n,i)=>{
- const row=node('div','','row'),buttons=node('div','','row');
- for(const d of [-1,1])if(sorted[i+d]!==undefined)buttons.append(button(d<0?'↑':'↓',b=>action(b,()=>{
- const a=sorted.slice();[a[i],a[i+d]]=[a[i+d],a[i]];return order.set(a)
- })));
- buttons.append(button('Видалити',b=>{
- if(confirm('Видалити категорію «'+n+'»? Товари збережуться.'))action(b,()=>db.ref().update({['categories/'+n]:null,categoryOrder:sorted.filter(v=>v!==n)}))
- },'danger'));
- row.append(node('strong',n),buttons);$('list').append(row)
- })
- }
- watch(db.ref('categories'),v=>{names=Object.keys(v||{});renderCats()});
- watch(order,v=>{sequence=Object.values(v||{});renderCats()});
- submit('cats',async()=>{
- const n=$('cat').value.trim();
- requireValue(ready.has('categories')&&ready.has('categoryOrder'),'Зачекайте на завантаження категорій');
- requireValue(n&&!/[.#$\[\]\/\x00-\x1f\x7f]/.test(n),'Перевірте назву категорії');
- requireValue(!sorted.includes(n)&&n!=='Інше','Категорія вже існує');
- await db.ref().update({['categories/'+n]:true,categoryOrder:[...sorted,n]});
- if(live())$('cat').value=''
- });
- const preview=()=>$('preview').textContent=$('banner').value;
- $('banner').oninput=preview;
- watch(promo,v=>{$('banner').value=v?.text||'';$('enabled').checked=v?.enabled===true;preview()});
- submit('promo',()=>{requireValue(ready.has('promoBanner'),'Зачекайте на завантаження банера');return promo.update({text:$('banner').value,enabled:$('enabled').checked})});
- $('dismiss').onclick=()=>{localStorage.removeItem('promoDismissed');notify('Приховування скинуто в цьому браузері')};
- function reset(){
- editing=null;$('product').reset();$('category').value='Інше';$('title').textContent='Новий товар';$('save').textContent='Додати товар';$('cancel').hidden=true
- }
- $('cancel').onclick=reset;
- const fields=['name','price','desc','image','category'];
- function edit(id,p){
- editing=id;
- for(const k of fields)$(k).value=p[k]??'';
- if(!$('category').value)$('category').value='Інше';
- $('stock').checked=p.inStock!==false;$('cancel').hidden=false;
- $('title').textContent='Редагування товару';$('save').textContent='Оновити товар';$('name').focus()
- }
- submit('product',async()=>{
- const p=Object.fromEntries(fields.map(k=>[k,$(k).value.trim()]));
- requireValue(p.name&&p.price,'Введіть назву та ціну');
- requireValue(!p.image||/^https?:\/\//i.test(p.image),'Вкажіть HTTP або HTTPS посилання');
- p.inStock=$('stock').checked;
- const id=editing;
- if(id)await products.child(id).update(p);else await products.push(p);
- if(live()&&editing===id)reset()
- });
- watch(products,v=>{
- const items=$('items');items.replaceChildren();
- for(const [id,p] of Object.entries(v||{})){
- if(!p||typeof p!=='object')continue;
- const card=node('article'),row=node('div','','row');
- if(/^https?:\/\//i.test(p.image)){const img=node('img');img.alt='';img.loading='lazy';img.onerror=()=>img.remove();img.src=p.image;card.append(img)}
- row.append(button('Редагувати',()=>edit(id,p)),button('Видалити',b=>{
- if(confirm('Видалити товар «'+p.name+'»?'))action(b,async()=>{await products.child(id).remove();if(live()&&editing===id)reset()})
- },'danger'));
- card.append(node('small',p.category||'Інше'),node('h3',p.name),node('strong',p.price),node('p',p.desc),node('small',p.inStock===false?'Немає в наявності':'У наявності'),row);items.append(card)
- }
- if(!items.children.length)items.textContent='Товарів ще немає.'
- })
-}
-start().catch(()=>notify('Не вдалося підключити Firebase. Оновіть сторінку.'));
-</script></body><!--
-Одноразове налаштування для власника, якщо правила ще не опубліковані.
-У Firebase Authentication увімкніть Email/Password і створіть користувача.
-У копії JSON нижче замініть усі YOUR_UID на UID цього користувача.
-У Realtime Database → Rules збережіть копію старих правил і перевірте інші шляхи.
-Цей приклад блокує всі інші розділи та читання з кореня. Публікуйте тільки JSON.
-{
-  "rules": {
-    ".read": false,
-    ".write": false,
-    "adminAccess": {
-      ".read": "auth != null && auth.uid === 'YOUR_UID' && auth.token.firebase.sign_in_provider === 'password'"
-    },
-    "products": {
-      ".read": true,
-      ".write": "auth != null && auth.uid === 'YOUR_UID' && auth.token.firebase.sign_in_provider === 'password'"
-    },
-    "categories": {
-      ".read": true,
-      ".write": "auth != null && auth.uid === 'YOUR_UID' && auth.token.firebase.sign_in_provider === 'password'"
-    },
-    "categoryOrder": {
-      ".read": true,
-      ".write": "auth != null && auth.uid === 'YOUR_UID' && auth.token.firebase.sign_in_provider === 'password'"
-    },
-    "promoBanner": {
-      ".read": true,
-      ".write": "auth != null && auth.uid === 'YOUR_UID' && auth.token.firebase.sign_in_provider === 'password'"
-    }
-  }
-}
--->
-</html>
+</script></body></html>
