@@ -34,6 +34,17 @@ small,output{color:#ccb4ef;white-space:pre-wrap;overflow-wrap:anywhere}
 <template id="controls">
 <section>
 <div class="row"><h1>Керування магазином</h1><button class="alt" id="exit">Вийти</button></div>
+<details id="security">
+<summary style="cursor:pointer;padding:12px 0;color:#ceb4ff">Змінити пароль</summary>
+<form id="passwordForm">
+<h2>Безпека облікового запису</h2>
+<input id="account" type="email" autocomplete="username" readonly hidden>
+<label>Поточний пароль<input type="password" id="current" autocomplete="current-password" required></label>
+<label>Новий пароль<input type="password" id="next" autocomplete="new-password" minlength="12" required></label>
+<small>Використайте щонайменше 12 символів. Після зміни пароля потрібно буде увійти знову.</small>
+<label>Повторіть новий пароль<input type="password" id="repeat" autocomplete="new-password" required></label>
+<div class="row"><button id="change">Зберегти новий пароль</button><button type="button" class="alt" id="closePassword">Скасувати</button></div>
+</form></details>
 <div class="grid">
 <form id="product">
 <h2 id="title">Новий товар</h2>
@@ -108,6 +119,42 @@ function mount(active){
  let names=[],sequence=[],sorted=[],editing=null;
  const ready=new Set();
  const live=()=>active===session;
+ const form=$('passwordForm'), change=$('change'), security=$('security');
+ $('account').defaultValue=auth.currentUser.email;
+ $('closePassword').onclick=()=>{security.open=false;form.reset()};
+ security.ontoggle=()=>{if(!security.open)form.reset()};
+ form.onsubmit=async event=>{
+  event.preventDefault();
+  if(!live()||change.disabled)return;
+  const user=auth.currentUser;
+  if(user?.uid!==active.uid)return lock('Увійдіть повторно');
+  const password=$('next').value;
+  if([...password].length<12)return notify('Введіть щонайменше 12 символів');
+  if(password!==$('repeat').value)return notify('Нові паролі не збігаються');
+  if(password===$('current').value)return notify('Оберіть пароль, відмінний від поточного');
+  const credential=firebase.auth.EmailAuthProvider.credential(user.email,$('current').value);
+  form.reset();
+  const controls=[change,$('closePassword'),$('exit'),$('current'),$('next'),$('repeat')];
+  controls.forEach(c=>c.disabled=true);
+  notify('Перевіряємо поточний пароль…');
+  try{
+   await user.reauthenticateWithCredential(credential);
+   if(!live()||auth.currentUser?.uid!==active.uid)return;
+   await user.updatePassword(password);
+   if(live())await lock('Пароль змінено. Увійдіть із новим паролем.');
+  }catch(error){
+   if(!live())return;
+   const messages={
+    'auth/invalid-credential':'Перевірте поточний пароль.',
+    'auth/wrong-password':'Перевірте поточний пароль.',
+    'auth/too-many-requests':'Забагато спроб. Спробуйте пізніше.',
+    'auth/weak-password':'Оберіть надійніший пароль.',
+    'auth/password-does-not-meet-requirements':'Новий пароль не відповідає вимогам Firebase.',
+    'auth/network-request-failed':'Перевірте з’єднання та спробуйте увійти знову.'
+   };
+   notify(messages[error.code]||'Не вдалося підтвердити зміну пароля. Увійдіть повторно.');
+  }finally{controls.forEach(c=>c.disabled=false)}
+ };
  function watch(ref,fn){
  const cb=s=>{if(live()){ready.add(ref.key);fn(s.val())}};
  ref.on('value',cb,()=>{if(live())lock('Доступ до бази заборонено')});
@@ -194,4 +241,36 @@ function mount(active){
  })
 }
 start().catch(()=>notify('Не вдалося підключити Firebase. Оновіть сторінку.'));
-</script></body></html>
+</script></body><!--
+Одноразове налаштування для власника, якщо правила ще не опубліковані.
+У Firebase Authentication увімкніть Email/Password і створіть користувача.
+У копії JSON нижче замініть усі YOUR_UID на UID цього користувача.
+У Realtime Database → Rules збережіть копію старих правил і перевірте інші шляхи.
+Цей приклад блокує всі інші розділи та читання з кореня. Публікуйте тільки JSON.
+{
+  "rules": {
+    ".read": false,
+    ".write": false,
+    "adminAccess": {
+      ".read": "auth != null && auth.uid === 'YOUR_UID' && auth.token.firebase.sign_in_provider === 'password'"
+    },
+    "products": {
+      ".read": true,
+      ".write": "auth != null && auth.uid === 'YOUR_UID' && auth.token.firebase.sign_in_provider === 'password'"
+    },
+    "categories": {
+      ".read": true,
+      ".write": "auth != null && auth.uid === 'YOUR_UID' && auth.token.firebase.sign_in_provider === 'password'"
+    },
+    "categoryOrder": {
+      ".read": true,
+      ".write": "auth != null && auth.uid === 'YOUR_UID' && auth.token.firebase.sign_in_provider === 'password'"
+    },
+    "promoBanner": {
+      ".read": true,
+      ".write": "auth != null && auth.uid === 'YOUR_UID' && auth.token.firebase.sign_in_provider === 'password'"
+    }
+  }
+}
+-->
+</html>
